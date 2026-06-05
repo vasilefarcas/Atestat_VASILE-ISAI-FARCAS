@@ -1,12 +1,8 @@
 ﻿using LICENTA_VASILE_ISAI_FARCAS;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace LICENTA_VASILE_ISAI_FARCAS
@@ -16,9 +12,16 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         public MainMenu()
         {
             InitializeComponent();
+            ThemeManager.Apply(this);
             panel10.Visible = false;
             panel11.Visible = false;
             panel26.Visible = false;
+
+            // Sidebar and social strip use a slightly darker shade
+            panel1.BackColor = ThemeManager.Sidebar;
+            panel3.BackColor = ThemeManager.Sidebar;
+            label2.ForeColor = ThemeManager.Text;
+            label3.ForeColor = ThemeManager.Muted;
            
         }
 
@@ -28,20 +31,14 @@ namespace LICENTA_VASILE_ISAI_FARCAS
             Application.Exit();
         }
 
-        private void Form1_Shown(object sender, EventArgs e)
-        {
-            Date_Licenta formBegginingInformation = new Date_Licenta();
-            formBegginingInformation.Show();
-        }
-
         private void pictureBox_Instagram_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://www.instagram.com/vasilefarcass/");
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://www.instagram.com/vasilefarcass/") { UseShellExecute = true });
         }
 
         private void pictureBox_Facebook_Click(object sender, EventArgs e)
         {
-            System.Diagnostics.Process.Start("https://www.facebook.com/vasilefarcass/");
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://www.facebook.com/vasilefarcass/") { UseShellExecute = true });
         }
         #region Show/Unshow Options
         private void button_Stock_Click(object sender, EventArgs e)
@@ -94,7 +91,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
 
         private void button_Modify_Delete_Shop_Click(object sender, EventArgs e)
         {
-            Modify_Delete_Shop_Form f1 = new Modify_Delete_Shop_Form();
+            Store_Modify_Delete_Form f1 = new Store_Modify_Delete_Form();
             f1.Show();
         }
 

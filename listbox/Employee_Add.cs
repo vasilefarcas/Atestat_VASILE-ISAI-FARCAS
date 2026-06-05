@@ -1,11 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 
@@ -18,24 +14,21 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         public Add_Employee_Form()
         {
             InitializeComponent();
+            ThemeManager.Apply(this);
             con.Open();
-            SqlCommand cmd = new SqlCommand("SELECT Name FROM dbo.Store",con);
+            SqlCommand cmd = new SqlCommand("SELECT Name FROM dbo.Store", con);
             SqlDataReader red = cmd.ExecuteReader();
-            while(red.Read())
-            {
-                comboBox_Role.Items.Add(red[0].ToString());
-            }
+            while (red.Read())
+                comboBox_Store.Items.Add(red[0].ToString());
             con.Close();
             cmd.Dispose();
             red.Dispose();
 
             con.Open();
             SqlCommand cmd2 = new SqlCommand("SELECT RoleName FROM dbo.Role", con);
-            SqlDataReader red2 = cmd.ExecuteReader();
+            SqlDataReader red2 = cmd2.ExecuteReader();
             while (red2.Read())
-            {
                 comboBox_Role.Items.Add(red2[0].ToString());
-            }
             con.Close();
             cmd2.Dispose();
             red2.Dispose();
@@ -48,12 +41,12 @@ namespace LICENTA_VASILE_ISAI_FARCAS
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if(textBox_Name.TextLength>0 && textBox_Email.TextLength>0 && comboBox_Role.SelectedIndex.ToString()!="")
+            if(textBox_Name.TextLength>0 && textBox_Email.TextLength>0 && comboBox_Role.SelectedIndex != -1)
             try
             {
                 con.Open();
                 SqlCommand cmd = new SqlCommand("DECLARE @roleId nvarchar(20)\r\nDECLARE @storeId nvarchar(20)\r\n\r\nSELECT @roleId = RoleID FROM dbo.Role WHERE RoleName = @roleName\r\nSELECT @storeId = StoreID FROM dbo.Store WHERE Name = @storeName\r\n\r\nINSERT INTO dbo.Employee (Name, Email, RoleId, StoreId) VALUES(@name, @email, @roleId, @storeId)", con);
-                cmd.Parameters.AddWithValue("@name", textBox_Name.Text.ToString());
+                cmd.Parameters.AddWithValue("@name", textBox_Name.Text);
                 cmd.Parameters.AddWithValue("@email", textBox_Email.Text);
                 cmd.Parameters.AddWithValue("@roleName", comboBox_Role.SelectedItem.ToString());
                 cmd.Parameters.AddWithValue("@storeName", comboBox_Store.SelectedItem.ToString());
@@ -72,10 +65,10 @@ namespace LICENTA_VASILE_ISAI_FARCAS
             catch (System.NullReferenceException)
             {
                 con.Close();
-                MessageBox.Show("Make sure all fields are correclty filled!");
+                MessageBox.Show("Make sure all fields are correctly filled!");
             }
             else
-                MessageBox.Show("Make sure all fields are correclty filled!");
+                MessageBox.Show("Make sure all fields are correctly filled!");
         }
     }
 }

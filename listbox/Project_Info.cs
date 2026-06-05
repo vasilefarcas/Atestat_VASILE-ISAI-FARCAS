@@ -15,6 +15,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         public Date_Licenta()
         {
             InitializeComponent();
+            ThemeManager.Apply(this);
         }
 
         private void button1_Click(object sender, EventArgs e)

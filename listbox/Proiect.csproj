@@ -130,6 +130,7 @@
       <DependentUpon>Employee_Modify_Delete.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
+    <Compile Include="ThemeManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Item_Modify_Delete.resx">
       <DependentUpon>Item_Modify_Delete.cs</DependentUpon>

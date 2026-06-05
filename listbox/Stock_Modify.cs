@@ -19,6 +19,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         public Check_Stock_Form()
         {
             InitializeComponent();
+            ThemeManager.Apply(this);
         }
 
         private void button4_Click(object sender, EventArgs e)

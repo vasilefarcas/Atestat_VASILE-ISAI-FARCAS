@@ -1,15 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
-using System.Reflection.Emit;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace LICENTA_VASILE_ISAI_FARCAS
 {
@@ -20,6 +14,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         public Store_Modify_Delete_Form()
         {
             InitializeComponent();
+            ThemeManager.Apply(this);
             con.Open();
             SqlCommand cmd = new SqlCommand("SELECT Name FROM dbo.Store", con);
             SqlDataReader red = cmd.ExecuteReader();
@@ -37,8 +32,8 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             con.Open();
-            SqlCommand cmd = new SqlCommand("SELECT StoreID, Name, Address FROM Clase WHERE Name =@name", con);
-            cmd.Parameters.AddWithValue("name", comboBox_Shop.SelectedItem.ToString());
+            SqlCommand cmd = new SqlCommand("SELECT StoreID, Name, Address FROM dbo.Store WHERE Name = @name", con);
+            cmd.Parameters.AddWithValue("@name", comboBox_Shop.SelectedItem.ToString());
             SqlDataReader red = cmd.ExecuteReader();
             if (red.Read())
             {
@@ -61,7 +56,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
 
         private void button_Delete_Click(object sender, EventArgs e)
         {
-            if (comboBox_Shop.SelectedIndex.ToString().Length > 0)
+            if (comboBox_Shop.SelectedIndex != -1)
             {
                 try
                 {
@@ -93,14 +88,14 @@ namespace LICENTA_VASILE_ISAI_FARCAS
                 }
             }
             else
-                MessageBox.Show("Choose a shop from the dropdown and make sure all fields are corectly filled.");
+                MessageBox.Show("Choose a shop from the dropdown and make sure all fields are correctly filled.");
         }
 
         private void button_Modify_Click(object sender, EventArgs e)
         {
             try
             {
-                if (textBox_Name.Text.Length > 0 && textBox_Address.Text.Length > 0 && comboBox_Shop.SelectedIndex.ToString().Length > 0)
+                if (textBox_Name.Text.Length > 0 && textBox_Address.Text.Length > 0 && comboBox_Shop.SelectedIndex != -1)
                 {
                     con.Open();
                     SqlCommand cmd = new SqlCommand("UPDATE dbo.Store SET Name = @name, Address = @address WHERE StoreId=@id", con);

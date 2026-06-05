@@ -1,14 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
-using System.Configuration;
 
 namespace LICENTA_VASILE_ISAI_FARCAS
 {
@@ -18,11 +13,12 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         public Add_Item_Form()
         {
             InitializeComponent();
+            ThemeManager.Apply(this);
             con.Open();
             SqlCommand cmd = new SqlCommand("SELECT * FROM dbo.ProductCategory",con);
             SqlDataReader red = cmd.ExecuteReader();
             while (red.Read())
-                comboBox_Product_Category.Items.Add(red[4].ToString());
+                comboBox_Product_Category.Items.Add(red[1].ToString());
             con.Close();
             red.Dispose();
             cmd.Dispose();
@@ -37,7 +33,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
 
         private void button_Add_Item_Click(object sender, EventArgs e)
         {
-            if (textBox_Product_Name.Text.Length > 0 && textBox_Product_Name.Text.Length > 0 && textBox_Product_Name.Text.Length > 0 && textBox_Product_Name.Text.Length > 0 && comboBox_Product_Category.SelectedIndex.ToString().Length > 0)
+            if (textBox_Product_Name.Text.Length > 0 && textBox_Product_Price.Text.Length > 0 && textBox_Product_Description.Text.Length > 0 && comboBox_Product_Category.SelectedIndex != -1)
             {
                 try
                 {

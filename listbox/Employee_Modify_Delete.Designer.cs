@@ -1,7 +1,7 @@
 ﻿
 namespace LICENTA_VASILE_ISAI_FARCAS
 {
-    partial class Modify_Delete_Shop_Form
+    partial class Modify_Delete_Employee_Form
     {
         /// <summary>
         /// Required designer variable.
@@ -29,7 +29,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Modify_Delete_Shop_Form));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Modify_Delete_Employee_Form));
             this.comboBox_EmployeeSelect = new System.Windows.Forms.ComboBox();
             this.textBox_Name = new System.Windows.Forms.TextBox();
             this.textBox_Email = new System.Windows.Forms.TextBox();

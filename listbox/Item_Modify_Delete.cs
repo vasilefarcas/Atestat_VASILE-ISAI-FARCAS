@@ -1,13 +1,8 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace LICENTA_VASILE_ISAI_FARCAS
@@ -20,6 +15,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         public Item_Modify_Delete()
         {
             InitializeComponent();
+            ThemeManager.Apply(this);
         }
         private void Item_Modify_Delete_Load(object sender, EventArgs e)
         {
@@ -35,7 +31,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
             SqlCommand cmd = new SqlCommand("SELECT * FROM dbo.ProductCategory", con);
             SqlDataReader red = cmd.ExecuteReader();
             while (red.Read())
-                comboBox_Category.Items.Add(red[4].ToString());
+                comboBox_Category.Items.Add(red[2].ToString());
             con.Close();
             red.Dispose();
             cmd.Dispose();
@@ -45,17 +41,17 @@ namespace LICENTA_VASILE_ISAI_FARCAS
         #region Buttons
         private void button_Modify_Click(object sender, EventArgs e)
         {
-            if (textBox_Description.Text.Length > 0 && textBox_ItemName.Text.Length > 0 && textBox_Price.Text.Length > 0 && comboBox_Category.SelectedItem.ToString().Length > 0)
+            if (textBox_Description.Text.Length > 0 && textBox_ItemName.Text.Length > 0 && textBox_Price.Text.Length > 0 && comboBox_Category.SelectedItem != null)
             {
                 try
                 {
                     con.Open();
                     SqlCommand cmd = new SqlCommand("DECLARE @categoryId int\r\n\r\nSELECT @categoryId = CategoryID FROM dbo.ProductCategory WHERE Name = @categoryName\r\n\r\nUPDATE dbo.Product SET ProductName = @productName, CategoryId = @categoryId, Price = @price, [Description] = @description WHERE ProductID = @productId\r\n", con);
-                    cmd.Parameters.AddWithValue("@productId", label_ItemId_Value.Text.ToString());
+                    cmd.Parameters.AddWithValue("@productId", label_ItemId_Value.Text);
                     cmd.Parameters.AddWithValue("@categoryName", comboBox_Category.SelectedItem.ToString());
-                    cmd.Parameters.AddWithValue("@productName", textBox_ItemName.Text.ToString());
-                    cmd.Parameters.AddWithValue("@price", textBox_Price.Text.ToString());
-                    cmd.Parameters.AddWithValue("@description", textBox_Description.Text.ToString());
+                    cmd.Parameters.AddWithValue("@productName", textBox_ItemName.Text);
+                    cmd.Parameters.AddWithValue("@price", textBox_Price.Text);
+                    cmd.Parameters.AddWithValue("@description", textBox_Description.Text);
                     int r = cmd.ExecuteNonQuery();
 
                     MessageBox.Show("Record modified successfully");

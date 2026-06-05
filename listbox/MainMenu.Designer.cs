@@ -586,7 +586,7 @@ namespace LICENTA_VASILE_ISAI_FARCAS
             this.Name = "MainMenu";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Gestiune Liceu";
-            this.Shown += new System.EventHandler(this.Form1_Shown);
+            //this.Shown += new System.EventHandler(this.Form1_Shown);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel3.ResumeLayout(false);
